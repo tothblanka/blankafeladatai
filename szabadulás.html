@@ -1,0 +1,848 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="hu" class="h-full"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Nyelvészeti Szabadulószoba&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Orbitron:wght@400;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: radial-gradient(circle, #262a33 0%, #0f1115 100%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-display {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.level-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none; /* Alapból rejtett */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: fadeIn 0.5s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: translateY(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Drag-and-drop stílusok */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: grabbing;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: scale(1.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.drop-zone {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-style: dashed;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Táblázat stílusok */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#level2-table td, #level2-table th {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #4b5563; /* gray-700 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#level2-table th {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(31, 41, 55, 0.7); /* gray-800/70 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#level2-table td[data-col] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: background-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#level2-table td[data-col]:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #374151; /* gray-700 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#level2-table td.selected-1 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4ade80; /* green-400 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#level2-table td.selected-0 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #f87171; /* red-400 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Mondatkijelölő stílusok */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sentence-group span[data-word] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 2px 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.sentence-group span[data-word]:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(255, 255, 255, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Shake animáció hibás kódnál */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-shake {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: shake 0.5s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes shake {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>20%, 60% { transform: translateX(-10px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>40%, 80% { transform: translateX(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Gemini Loader */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes spin {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { transform: rotate(360deg); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.animate-spin {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: spin 1s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="h-full antialiased"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex flex-col h-full max-w-7xl mx-auto p-4 md:p-8"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Fejléc: Idő és Cím --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="flex justify-between items-center border-b-2 border-red-500/30 pb-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-2xl md:text-4xl font-bold font-display text-red-400 tracking-wider"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-gray-400"&gt;NYELVÉSZETI&lt;/span&gt;_SZABADULÓSZOB∆</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-sm text-gray-400"&gt;Hátralévő idő&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="timer" class="text-3xl md:text-4xl font-bold font-display text-red-500"&gt;20:00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Játékterület (szintek itt cserélődnek) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main class="flex-grow overflow-y-auto pr-2"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 1. Szint: Rag vagy Névutó? --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="level-1" class="level-container space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl font-bold text-yellow-400"&gt;1. Szint – „Rag vagy Névutó?”&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-gray-300"&gt;A rendszer nem tudja megkülönböztetni a ragos és névutós szerkezeteket. Húzd a kártyákat a megfelelő kategóriába, hogy kalibráld az elemzőt! Vigyázz, néhány elem "szürkezónás" lehet!&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Húzható kártyák --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="card-pool" class="flex flex-wrap gap-3 p-4 bg-gray-900/50 rounded-lg border border-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="nevuto"&gt;asztal alatt&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="rag"&gt;házban&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="szurke"&gt;folyón keresztül&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="nevuto"&gt;bolt mögött&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="rag"&gt;autóhoz&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="szurke"&gt;bolttal szemben&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="rag"&gt;asztalra&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="nevuto"&gt;város felé&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="nevuto"&gt;barátok nélkül&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="card bg-cyan-700 p-3 rounded-lg shadow-md" draggable="true" data-type="rag"&gt;iskolából&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Dobozok --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 md:grid-cols-3 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="drop-zone min-h-[150px] bg-gray-800/60 p-4 rounded-lg border-2 border-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-lg font-bold text-center text-green-400 mb-2"&gt;👉 Ragos Szerkezetek&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="ragos-list" class="flex flex-wrap gap-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="drop-zone min-h-[150px] bg-gray-800/60 p-4 rounded-lg border-2 border-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-lg font-bold text-center text-blue-400 mb-2"&gt;👉 Névutós Szerkezetek&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="nevutos-list" class="flex flex-wrap gap-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="drop-zone min-h-[150px] bg-gray-800/60 p-4 rounded-lg border-2 border-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-lg font-bold text-center text-gray-400 mb-2"&gt;❓ Szürkezóna (Névutószerű)&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="szurke-list" class="flex flex-wrap gap-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Tovább gomb --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="next-level-2" onclick="showLevel(2)" style="display: none;" class="w-full md:w-auto px-8 py-3 bg-green-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-green-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Tovább a 2. Szintre</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 2. Szint: A hat tulajdonság --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="level-2" class="level-container space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl font-bold text-yellow-400"&gt;2. Szint – „A hat tulajdonság próbatétele”&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-gray-300"&gt;Az elemző nem ismeri a Ligeti-féle 6 bináris jellemzőt. Kattints a cellákba ( &lt;span class="text-green-400 font-bold"&gt;1&lt;/span&gt; = Igaz, &lt;span class="text-red-400 font-bold"&gt;0&lt;/span&gt; = Hamis ) a táblázat kitöltéséhez! Csak a helyes kitöltés nyitja a következő ajtót.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="overflow-x-auto bg-gray-900/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;table id="level2-table" class="w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Fejléc és sorok dinamikusan generálva --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="check-level-2" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Elemzés Futtatása</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-sm text-gray-400"&gt;&lt;b&gt;Segítség:&lt;/b&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;b&gt;poz:&lt;/b&gt; Mindig a főnév után áll? (1=igen)&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;b&gt;NOM:&lt;/b&gt; Esetrag nélküli (nominatívuszi) főnevet vonz? (1=igen)&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;b&gt;szom:&lt;/b&gt; Közvetlen szomszédja a főnévnek? (1=igen)&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;b&gt;wh:&lt;/b&gt; Kérdőszóval használható? (pl. Mi mellett?) (1=igen)&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;b&gt;az_a:&lt;/b&gt; Másolódik mutató névmásra? (pl. a-mellett) (1=igen)&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;b&gt;pers:&lt;/b&gt; Van személyes névmási alakja? (pl. mellettem) (1=igen)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Tovább gomb --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="next-level-3" onclick="showLevel(3)" style="display: none;" class="w-full md:w-auto px-8 py-3 bg-green-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-green-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Tovább a 3. Szintre</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 3. Szint: Az AnaGramma hibája --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="level-3" class="level-container space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl font-bold text-yellow-400"&gt;3. Szint – „Az AnaGramma hibája”&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-gray-300"&gt;A parser „nem tudja”, hol ér véget a főnévi csoport (NP). Kattints arra a szóra, amivel a teljes névutós (vagy ragos) szerkezet véget ér a mondatban!&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-4 text-lg bg-gray-900/50 p-6 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="s1" class="sentence-group"&gt;&lt;span data-word="A lány"&gt;A lány&lt;/span&gt; &lt;span data-word="az ablak mögött"&gt;az ablak mögött&lt;/span&gt; &lt;span data-word="integetett"&gt;integetett.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="s2" class="sentence-group"&gt;&lt;span data-word="A fiú"&gt;A fiú&lt;/span&gt; &lt;span data-word="a bolt előtt"&gt;a bolt előtt&lt;/span&gt; &lt;span data-word="várakozott"&gt;várakozott.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="s3" class="sentence-group"&gt;&lt;span data-word="A tanár"&gt;A tanár&lt;/span&gt; &lt;span data-word="a házban"&gt;a házban&lt;/span&gt; &lt;span data-word="tanított"&gt;tanított.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="s4" class="sentence-group"&gt;&lt;span data-word="A kutya"&gt;A kutya&lt;/span&gt; &lt;span data-word="a folyón keresztül"&gt;a folyón keresztül&lt;/span&gt; &lt;span data-word="úszott"&gt;úszott.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="s5" class="sentence-group"&gt;&lt;span data-word="Az autó"&gt;Az autó&lt;/span&gt; &lt;span data-word="a bolttal szemben"&gt;a bolttal szemben&lt;/span&gt; &lt;span data-word="parkolt"&gt;parkolt.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="check-level-3" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>NP Határok Ellenőrzése</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Tovább gomb --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="next-level-4" onclick="showLevel(4)" style="display: none;" class="w-full md:w-auto px-8 py-3 bg-green-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-green-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Tovább a 4. Szintre</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 4. Szint: A szemből-paradoxon --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="level-4" class="level-container space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl font-bold text-yellow-400"&gt;4. Szint – „A szemből-paradoxon”&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg text-gray-300"&gt;A régi elemzők a &lt;code class="bg-red-900/50 px-2 py-1 rounded"&gt;'szemből'&lt;/code&gt; szót névutónak hiszik. A korpusz (és Ligeti-Nagy) alapján azonban tudjuk, hogy nem az. Mi a legerősebb érv emellett? Válaszd ki a helyes indoklást!&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gray-900/50 p-6 rounded-lg space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h4 class="text-lg font-bold text-gray-400"&gt;Korpusz-példák (részlet):&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="list-disc list-inside text-sm italic text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;"...a ház &lt;span class="text-green-400"&gt;mögött&lt;/span&gt; volt egy fészer."&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;"...az autó &lt;span class="text-green-400"&gt;mellett&lt;/span&gt; állt meg."&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;"...a szél &lt;span class="text-red-400"&gt;szemből&lt;/span&gt; fújt."&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;"...&lt;span class="text-red-400"&gt;szemből&lt;/span&gt; jött egy autó."&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block p-4 bg-gray-800/60 rounded-lg border border-gray-700 hover:bg-gray-700/60 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="radio" name="level4-q" value="A" class="mr-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Mert a 'szemből' mindig a mondat elején áll.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block p-4 bg-gray-800/60 rounded-lg border border-gray-700 hover:bg-gray-700/60 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="radio" name="level4-q" value="B" class="mr-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Mert a 'szemből' szónak nincs személyes névmási alakja (pl. 'szembőlem').</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block p-4 bg-gray-800/60 rounded-lg border border-gray-700 hover:bg-gray-700/60 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="radio" name="level4-q" value="C" class="mr-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Mert nem áll közvetlenül főnév után (nem 'a ház szemből'), hanem határozószóként viselkedik.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="check-level-4" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Érvelés Elküldése</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Tovább gomb --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="next-level-5" onclick="showLevel(5)" style="display: none;" class="w-full md:w-auto px-8 py-3 bg-green-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-green-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Tovább a Záró Képernyőre</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 5. Szint: Reflexió (Nyertes képernyő) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="level-5" class="level-container space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-4xl font-bold text-green-400"&gt;Rendszer Visszaállítva!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xl text-gray-300"&gt;Gratulálunk! Sikeresen átjutottál az AnaGramma elemzőjének védelmi szintjein, és kijavítottad a hibáit. A magyar névutók elemzése most már stabil.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gray-900/50 p-6 rounded-lg space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-yellow-400"&gt;Reflexió&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;Mit tanultunk?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="list-disc list-inside text-gray-300 space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;A névutók és a ragok nem mindig válnak el élesen (lásd 'keresztül').&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;A "tipikus" névutók 6 fő tulajdonsággal (Ligeti-jellemzők) írhatók le.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;Egyes szavak, mint a 'szemből', bár névutónak tűnhetnek, valójában határozószók, mert nem állnak főnév után.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;Az NP-k (főnévi csoportok) határainak felismerése kulcsfontosságú a mondatelemzésben.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- ÚJ: Gemini API Szekció --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gray-900/50 p-6 rounded-lg space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-cyan-400"&gt;Kérdezz a Mester-Analizátortól!&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-400"&gt;Most, hogy kijutottál, a Mester-Analizátor (Gemini) válaszol a magyar névutókkal vagy a játékkal kapcsolatos kérdéseidre.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex flex-col space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea id="gemini-prompt" class="w-full h-24 p-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Pl. Mi a különbség a 'keresztül' és a 'mögött' között nyelvtanilag?"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="gemini-ask-btn" class="px-6 py-3 bg-cyan-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-cyan-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Kérdés elküldése</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="gemini-loader" class="text-center" style="display: none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="spinner w-8 h-8 border-4 border-t-cyan-500 border-gray-700 rounded-full animate-spin mx-auto"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="mt-2 text-gray-400"&gt;Analizátor gondolkodik...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="gemini-response" class="p-4 bg-gray-950 border border-gray-800 rounded-lg text-gray-300 whitespace-pre-wrap" style="display: none;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="window.location.reload()" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-bold text-lg rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Újrapróbálkozás</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Kezdőképernyő --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="level-start" class="level-container space-y-6 text-center max-w-2xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;h2 class="text-4xl font-bold text-yellow-400"&gt;ÜDV A LABORBAN!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;p class="text-xl text-gray-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Egy nyelvi elemző rendszer, az "AnaGramma" központi magjába kerültél. A rendszer meghibásodott: nem ismeri fel a magyar névutókat, és emiatt összeomlott.</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;p class="text-lg text-gray-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>A kijutáshoz 4 szinten kell helyreállítanod az elemző logikáját. De vigyázz, az időd véges! A rendszer 20 perc múlva végleg zárol.</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;button id="start-button" class="w-full md:w-auto px-10 py-4 bg-red-600 text-white font-bold text-xl rounded-lg shadow-lg hover:bg-red-700 transition-colors duration-200 transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Játék Indítása</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Üzenet Ablak (Modal) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="message-box" style="opacity: 0; pointer-events: none; transition: all 0.3s ease-in-out; transform: translateY(-10px);" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-gray-800 p-6 md:p-8 rounded-lg shadow-2xl max-w-md w-full border border-gray-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 id="message-title" class="text-2xl font-bold text-green-400"&gt;&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="message-text" class="text-lg text-gray-300 my-4"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="message-close" class="w-full px-6 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Rendben</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- JavaScript Logika --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Globális Állapot ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timerInterval;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let timeLeft = 20 * 60; // 20 perc</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentLevel = 'start';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let draggedCard = null; // 1. szinthez</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let level3Selections = {}; // 3. szinthez</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// JAVÍTÁS: Hiányzó adat-konstansok hozzáadva</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const solutions = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>level1: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rag: ['házban', 'autóhoz', 'asztalra', 'iskolából'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>nevuto: ['asztal alatt', 'bolt mögött', 'város felé', 'barátok nélkül'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>szurke: ['folyón keresztül', 'bolttal szemben']</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>level3: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'s1': 'az ablak mögött',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'s2': 'a bolt előtt',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'s3': 'a házban',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'s4': 'a folyón keresztül',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'s5': 'a bolttal szemben'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const level2Data = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ligeti-féle 6 bináris jellemző (a PDF alapján)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// | Névutó | poz | NOM | szom | wh | az_a | pers |</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'mellett', sol: [1, 1, 1, 1, 1, 1] }, // Tipikus</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'fölött', sol: [1, 1, 1, 1, 1, 1] }, // Tipikus</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'keresztül', sol: [0, 0, 0, 0, 0, 0] }, // Vonzatos határozószó</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'szemből', sol: [0, 0, 0, 0, 0, 0] }, // Kakukktojás (határozószó)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'felől', sol: [1, 1, 1, 1, 1, 1] }, // Tipikus</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'hozzá', sol: [1, 0, 1, 1, 0, 1] }, // Esetkiosztó</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'mögött', sol: [1, 1, 1, 1, 1, 1] }<span class="Apple-converted-space">  </span>// Tipikus</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- DOM Elemek ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timerDisplay = document.getElementById('timer');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageBox = document.getElementById('message-box');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageTitle = document.getElementById('message-title');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageText = document.getElementById('message-text');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageClose = document.getElementById('message-close');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/** Játék indítása */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startTimer();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showLevel(1); // Első szint mutatása</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// initLevel1() hívása már nem kell, mert a listenerek a DOMContentLoaded-ben vannak</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/** Időzítő indítása */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startTimer() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>timerInterval = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timeLeft--;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const minutes = Math.floor(timeLeft / 60);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let seconds = timeLeft % 60;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>seconds = seconds &lt; 10 ? '0' + seconds : seconds;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timerDisplay.textContent = `${minutes}:${seconds}`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (timeLeft &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gameOver(false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/** Szint váltása */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showLevel(levelNum) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Minden szint elrejtése</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.level-container').forEach(l =&gt; l.style.display = 'none');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const targetLevel = document.getElementById(`level-${levelNum}`);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (targetLevel) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>targetLevel.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentLevel = levelNum;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Speciális szintek inicializálása (csak egyszer fussanak)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (levelNum === 2 &amp;&amp; !document.getElementById('level2-table').dataset.initialized) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initLevel2();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('level2-table').dataset.initialized = "true";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (levelNum === 3 &amp;&amp; !document.getElementById('level-3').dataset.initialized) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initLevel3();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('level-3').dataset.initialized = "true";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (levelNum === 4 &amp;&amp; !document.getElementById('level-4').dataset.initialized) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initLevel4();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('level-4').dataset.initialized = "true";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (levelNum === 5) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clearInterval(timerInterval); // Játék megállítása</p>
+<p class="p1"><span class="Apple-converted-space">                </span>timerDisplay.textContent = "Siker!";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// A 'start' szint speciális eset</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (levelNum === 'start') {</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>document.getElementById('level-start').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// JAVÍTÁS: Hiányzó gameOver függvény</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/** Játék vége (siker/kudarc) */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function gameOver(isSuccess) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearInterval(timerInterval);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isSuccess) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Siker - átirányít a reflexiós szintre</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showLevel(5);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Kudarc</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Lejárt az idő!", "Sajnos nem sikerült kijutni. A rendszer zárolt.", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Gombok letiltása</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('button').forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(b.id !== 'message-close') b.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/** Üzenet ablak mutatása */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showMessage(title, text, isError = false) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageTitle.textContent = title;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageText.innerHTML = text; // HTML-t is elfogad</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isError) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageTitle.className = "text-2xl font-bold text-red-400";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageClose.className = "w-full px-6 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageTitle.className = "text-2xl font-bold text-green-400";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageClose.className = "w-full px-6 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageBox.style.opacity = '1';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageBox.style.transform = 'translateY(0)';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageBox.style.pointerEvents = 'auto';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/** Üzenet ablak bezárása */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messageClose.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageBox.style.opacity = '0';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageBox.style.transform = 'translateY(-10px)';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>messageBox.style.pointerEvents = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 1. Szint Logika (Drag &amp; Drop) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// JAVÍTÁS: Hiányzó függvények hozzáadva</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initLevel1() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// A listenerek már a DOMContentLoaded-ben vannak regisztrálva.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ez a függvény azért kell, mert a startGame() hívhatta (bár most kivettem).</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dragStart(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draggedCard = e.target;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; e.target.style.opacity = '0.5', 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dragOver(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dragEnter(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.target.classList.contains('drop-zone')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.target.classList.add('bg-gray-700');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function dragLeave(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.target.classList.contains('drop-zone')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.target.classList.remove('bg-gray-700');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function drop(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dropZone = e.target.closest('.drop-zone');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (dropZone) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dropZone.classList.remove('bg-gray-700');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>draggedCard.style.opacity = '1';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// A kártyát a belső lista-divbe helyezzük</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dropZone.querySelector('div[id$="-list"]').appendChild(draggedCard);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>draggedCard = null;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>checkLevel1Solution(); // Ellenőrzés minden dobás után</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkLevel1Solution() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ragosList = document.getElementById('ragos-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const nevutosList = document.getElementById('nevutos-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const szurkeList = document.getElementById('szurke-list');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const checkZone = (list, type) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return Array.from(list.children).every(card =&gt; card.dataset.type === type);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Csak akkor ellenőriz, ha mind a 10 kártya el van helyezve</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalPlaced = ragosList.children.length + nevutosList.children.length + szurkeList.children.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (totalPlaced &lt; 10) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (ragosList.children.length === 4 &amp;&amp; checkZone(ragosList, 'rag') &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>nevutosList.children.length === 4 &amp;&amp; checkZone(nevutosList, 'nevuto') &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>szurkeList.children.length === 2 &amp;&amp; checkZone(szurkeList, 'szurke')) {</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Rendszer Kalibrálva!", `Helyes! A kategóriák a helyükön.&lt;br&gt;&lt;br&gt;Nyomd meg a 'Tovább' gombot a folytatáshoz.`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('next-level-2').style.display = 'inline-block';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('#level-1 .card').forEach(c =&gt; c.draggable = false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Kalibrációs Hiba!", "A kategóriák nem megfelelőek. Próbáld átrendezni a kártyákat!", true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 2. Szint Logika (Táblázat) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initLevel2() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const table = document.getElementById('level2-table');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const headers = ['Névutó', 'poz', 'NOM', 'szom', 'wh', 'az_a', 'pers'];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Fejléc</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let thead = '&lt;thead&gt;&lt;tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>headers.forEach(h =&gt; thead += `&lt;th&gt;${h}&lt;/th&gt;`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>thead += '&lt;/tr&gt;&lt;/thead&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>table.innerHTML += thead;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Sorok</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let tbody = '&lt;tbody&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>level2Data.forEach((item, rowIndex) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tbody += `&lt;tr&gt;&lt;td class="font-bold text-cyan-400"&gt;${item.name}&lt;/td&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; 6; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tbody += `&lt;td data-row="${rowIndex}" data-col="${i}"&gt;?&lt;/td&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tbody += '&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tbody += '&lt;/tbody&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>table.innerHTML += tbody;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Event listenerek a cellákhoz</p>
+<p class="p1"><span class="Apple-converted-space">            </span>table.querySelectorAll('td[data-col]').forEach(cell =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.addEventListener('click', toggleCell);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('check-level-2').addEventListener('click', checkLevel2Solution);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleCell(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cell = e.target;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const current = cell.textContent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (current === '?') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.textContent = '1';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.className = 'selected-1';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (current === '1') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.textContent = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.className = 'selected-0';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.textContent = '?';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cell.className = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkLevel2Solution() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let correctRows = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = document.querySelectorAll('#level2-table tbody tr');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.forEach((row, rowIndex) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const cells = row.querySelectorAll('td[data-col]');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let isRowCorrect = true;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>cells.forEach((cell, colIndex) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const userVal = parseInt(cell.textContent, 10);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const solutionVal = level2Data[rowIndex].sol[colIndex];</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (isNaN(userVal) || userVal !== solutionVal) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isRowCorrect = false;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>cell.classList.add('animate-shake', 'bg-red-900/50');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>cell.classList.remove('animate-shake', 'bg-red-900/50');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>cell.classList.add('bg-green-900/50');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isRowCorrect) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>correctRows++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (correctRows === level2Data.length) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Tulajdonságok Felismerve!", `Tökéletes! Az elemző most már látja a típusokat.&lt;br&gt;&lt;br&gt;Nyomd meg a 'Tovább' gombot a folytatáshoz.`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('next-level-3').style.display = 'inline-block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('#level2-table td[data-col]').forEach(cell =&gt; cell.style.pointerEvents = 'none');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('check-level-2').disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Elemzési Hiba!", `${level2Data.length - correctRows} sorban a tulajdonságok hibásak. A pirossal jelölt cellák rosszak.`, true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Animáció eltávolítása</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('#level2-table td.animate-shake').forEach(c =&gt; c.classList.remove('animate-shake', 'bg-red-900/50'));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 500);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 3. Szint Logika (Kattintás) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// JAVÍTÁS: Hiányzó függvények hozzáadva</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initLevel3() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sentences = document.querySelectorAll('.sentence-group');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sentences.forEach(sentence =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const sentenceId = sentence.id;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// A mondatban lévő összes 'data-word' spant kattinthatóvá teszünk</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const spans = sentence.querySelectorAll('span[data-word]');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>spans.forEach(span =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>span.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>selectPhrase(span, sentenceId);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ellenőrző gomb</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('check-level-3').addEventListener('click', checkLevel3Solution);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function selectPhrase(selectedSpan, sentenceId) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Korábbi kijelölés törlése ebből a mondatból</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (level3Selections[sentenceId]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>level3Selections[sentenceId].classList.remove('bg-yellow-500', 'text-black', 'font-bold', 'rounded-md');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Új kijelölés</p>
+<p class="p1"><span class="Apple-converted-space">            </span>level3Selections[sentenceId] = selectedSpan;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedSpan.classList.add('bg-yellow-500', 'text-black', 'font-bold', 'rounded-md');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkLevel3Solution() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const solution3 = solutions.level3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let correctSelections = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let allSelections = Object.keys(level3Selections);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>allSelections.forEach(sentenceId =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const selectedSpan = level3Selections[sentenceId];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const selectedPhrase = selectedSpan.dataset.word;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (solution3[sentenceId] === selectedPhrase) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>correctSelections++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectedSpan.classList.remove('bg-yellow-500', 'bg-red-500');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectedSpan.classList.add('bg-green-500', 'text-black'); // Helyes</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectedSpan.classList.remove('bg-yellow-500', 'bg-green-500');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>selectedSpan.classList.add('bg-red-500', 'text-black'); // Hibás</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (allSelections.length &lt; 5) {</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>showMessage("Hiányos Elemzés!", `Még nem jelölted ki mind az 5 mondatban a főnévi csoportot!`, true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (correctSelections === 5) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("NP Határok Felismerve!", `Rendszer újraindítva! Az elemző látja a hibákat.&lt;br&gt;&lt;br&gt;Nyomd meg a 'Tovább' gombot a folytatáshoz.`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('next-level-4').style.display = 'inline-block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('#level-3 .sentence-group').forEach(s =&gt; s.style.pointerEvents = 'none');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('check-level-3').disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Analizis Hiba!", `Az elemző még mindig hibát észlel. ${5 - correctSelections} mondatban a főnévi csoport határa rossz helyen van.`, true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 4. Szint Logika (Kvíz) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initLevel4() {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>document.getElementById('check-level-4').addEventListener('click', checkLevel4Solution);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkLevel4Solution() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selected = document.querySelector('input[name="level4-q"]:checked');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!selected) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Nincs Válasz!", "Válaszd ki a helyes érvelést!", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('input[name="level4-q"]').forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>r.parentElement.classList.remove('bg-red-900/50', 'bg-green-900/50');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selected.value === 'C') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Paradoxon Feloldva!", `Kiváló érvelés! Az adatok alapján a 'szemből' valóban határozószóként viselkedik.&lt;br&gt;&lt;br&gt;A labor ajtaja kinyílt.`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('next-level-5').style.display = 'inline-block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('input[name="level4-q"]').forEach(r =&gt; r.disabled = true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selected.parentElement.classList.add('bg-green-900/50');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('check-level-4').disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Logikai Hiba!", "Ez az érvelés nem helytálló a korpusz alapján. Próbáld újra!", true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selected.parentElement.classList.add('bg-red-900/50');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- 5. Szint: Gemini API Logika ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// JAVÍTÁS: Hiányzó (új) függvények</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Fetch API hívás exponenciális backoffal (újrapróbálkozással)</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const response = await fetch(url, options);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 429: Túl sok kérés (Throttling)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (response.status === 429 &amp;&amp; retries &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// Csendes újrapróbálkozás, nem logolunk hibát</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await new Promise(resolve =&gt; setTimeout(resolve, delay));</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>return fetchWithBackoff(url, options, retries - 1, delay * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error(`API hiba: ${response.status} ${response.statusText}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return response.json();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (retries &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Egyéb hálózati hibák</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await new Promise(resolve =&gt; setTimeout(resolve, delay));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return fetchWithBackoff(url, options, retries - 1, delay * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Ha elfogytak az újrapróbálkozások</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error("Fetch hiba (backoff):", error);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>throw error;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Gemini API hívása</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function callGemini() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const geminiAskBtn = document.getElementById('gemini-ask-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const geminiPrompt = document.getElementById('gemini-prompt');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const geminiLoader = document.getElementById('gemini-loader');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const geminiResponse = document.getElementById('gemini-response');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const userQuery = geminiPrompt.value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!userQuery) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>geminiResponse.textContent = "Kérlek, írj be egy kérdést.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>geminiResponse.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const systemPrompt = `Egy magyar nyelvészeti szabadulószoba "Mester-Analizátor" AI-ja vagy. A felhasználó épp most fejezett be egy játékot, ami a magyar névutókról, névutószerű elemekről (pl. 'keresztül', 'szemből') és az NP-határok felismerésének nehézségeiről szólt (Ligeti-Nagy Noémi tanulmánya alapján). Válaszolj a felhasználó kérdésére röviden, közérthetően, magyarul, és maradj ebben a témakörben.`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apiKey = ""; // Canvas automatikusan beilleszti</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>geminiLoader.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>geminiResponse.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>geminiAskBtn.disabled = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>contents: [{ parts: [{ text: userQuery }] }],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>systemInstruction: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>parts: [{ text: systemPrompt }]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const result = await fetchWithBackoff(apiUrl, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: JSON.stringify(payload)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const candidate = result.candidates?.[0];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (candidate &amp;&amp; candidate.content?.parts?.[0]?.text) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>geminiResponse.textContent = candidate.content.parts[0].text;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>geminiResponse.textContent = "Bocsánat, az analizátor nem tudott érdemi választ adni. Próbáld újra.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// A fetchWithBackoff már logolta a hibát, ha volt</p>
+<p class="p1"><span class="Apple-converted-space">                </span>geminiResponse.textContent = "Hálózati hiba vagy a Mester-Analizátor jelenleg nem elérhető. Kérlek, próbáld meg később.";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>geminiLoader.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>geminiResponse.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>geminiAskBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Kezdeti Indítás ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showLevel('start'); // Kezdőképernyő mutatása</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('start-button').addEventListener('click', startGame);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// --- 1. Szint Drag &amp; Drop Listenerek ---</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cards = document.querySelectorAll('#level-1 .card');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cards.forEach(card =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.addEventListener('dragstart', dragStart);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dropZones = document.querySelectorAll('#level-1 .drop-zone');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dropZones.forEach(zone =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>zone.addEventListener('dragover', dragOver);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>zone.addEventListener('dragenter', dragEnter);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>zone.addEventListener('dragleave', dragLeave);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>zone.addEventListener('drop', drop);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// --- 5. Szint Gemini Listener ---</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('gemini-ask-btn').addEventListener('click', callGemini);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Animáció az "animate-shake"-hez (ez már benne volt a stílusban, de biztos, ami biztos)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const style = document.createElement('style');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>style.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>@keyframes shake {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>0%, 100% { transform: translateX(0); }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>20%, 60% { transform: translateX(-10px); }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>40%, 80% { transform: translateX(10px); }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>.animate-shake {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>animation: shake 0.5s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.head.appendChild(style);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
